@@ -1,0 +1,167 @@
+///////////
+/// hero
+/// /////////
+.contact-us-hero{
+    position: relative;
+    min-height: calc(100vh - 8rem);
+    padding: 0;
+    // overflow: hidden;
+
+    &-mapwrapper{
+        height: 100%;
+        width: 100%;
+        min-height: calc(100vh - 8rem);
+        position: relative;
+        overflow: hidden;
+
+        &-map{
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 1;
+            
+                
+            .leaflet-popup-content-wrapper {
+                font-size: 1rem;
+                font-family: vazir;
+                font-weight: 500;
+                text-align: center;
+            }
+        }
+    }
+
+          
+        
+    &-info{
+        background-color: #fff;
+        position: absolute;
+        padding: 3.2rem;
+        z-index: 10;
+        bottom: 10rem;
+        left: 15rem;
+        min-width: max-content;
+        border-radius: var(--border-radius-10);
+        border: 2px solid #bbc1cd;
+        gap: 2.4rem;
+
+        
+        @include respond(tab-port){
+            bottom: -10rem;
+            padding: 1.6rem;
+        }
+        @include respond(phone){
+            left: 2rem;
+            right: 2rem;
+            min-width: auto;
+        }
+        @include respond(phone-super-narrow){
+            top: 80vh;
+        }
+
+        &-subinfo{
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            column-gap: 1.6rem;
+            row-gap: .8rem;
+            white-space: wrap;
+            width: 100%;
+            
+            p{
+                max-width: 30rem;
+
+                @include respond(phone){
+                    max-width: none;
+                }
+            }
+            .phone-no{
+                text-decoration: none;
+            }
+
+            &-icon{
+                width: 4rem;
+                height: 4rem;
+                padding: .5rem;
+                // background-color: #F4EFFB;
+                border: 1px solid #6B26B9;
+                border-radius: var(--border-radius-10);
+                grid-column: 1;
+                grid-row: span 2;
+
+            }
+            &-logos{
+                display: flex;
+                gap: 1.6rem;
+                align-items: center;
+                justify-content: center;
+
+                a{
+
+                    img{
+                        width: 4rem;
+                        height: 4rem;
+                        border: var(--border-testimonial-1);
+                        border-radius: var(--border-radius-10);
+                        padding: .5rem;
+                        box-sizing: content-box;
+                    }
+                }
+            }
+        }
+            
+    }
+
+}
+
+
+.contact-us-faq{
+    position: relative;
+    overflow: hidden;
+    max-width: 153rem;
+    padding: 9.6rem 14rem;
+    margin: 0 auto;
+
+    @include respond(desk){
+        padding: 8rem 9.6rem;   
+    }
+
+    @include respond(tab-land){
+        padding: 6.4rem 8rem;  
+    }
+
+    @include respond(tab-port){
+        padding: 21rem 6.4rem 6rem 6.4rem;   
+    }
+    @include respond(phone){
+        padding: 21rem 4.8rem 5rem 4.8rem;   
+    }
+    @include respond(phone-narrow){
+        padding: 21rem 3.2rem 5rem 3.2rem;   
+    }
+    @include respond(phone-super-narrow){
+        padding: 31rem 3.2rem 5rem 3.2rem;   
+    }
+
+    &-back-gradient{
+        position: absolute;
+        height: 70%;
+        width: 70%;
+        border-radius: 50%;
+        z-index: -10;
+        filter: blur(80px);
+        opacity: .5;
+        background-color: rgb(173 109 244 );
+        bottom: 0;
+        right: 50%;
+    }
+
+    .container{
+        gap: 1.6rem;
+
+        .faq-hero-grid-wrapper-faqswrapper{
+            padding-top: 3.2rem;
+            padding-bottom: 3.2rem;
+        }
+    }
+}

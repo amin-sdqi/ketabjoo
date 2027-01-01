@@ -1,0 +1,1288 @@
+
+////////////////
+/// setion hero
+/// /////////////
+.videos-hero{
+    margin-top: 8rem;
+    
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 150vh;  /* دو برابر ارتفاع ویوپورت */
+        background-image: radial-gradient(circle farthest-corner at 125% 100%, #fff 19%, #fff0 41%), 
+                            linear-gradient(38deg, #fff0 78%, #ffffffb0), 
+                            linear-gradient(45deg, #fff 10%, #fff0 22%), 
+                            linear-gradient(0deg, #fff, #fff0 91%), 
+                            radial-gradient(circle farthest-corner at 0 -50%, #fff0 15%, #1ec7ff66 38%, #fff0 65%), 
+                            repeating-linear-gradient(214deg, #fff0, #f100dd4d 25%, #fff0 71%), 
+                            repeating-linear-gradient(212deg, #fff0 51%, #6439e855 64%, #fff0 80%);
+        pointer-events: none; /* تا تداخلی با کلیک و ... نداشته باشه */
+        z-index: -1000; /* پشت محتوای اصلی */
+    }
+
+    
+    &.section{
+        padding: 6.4rem 14rem;
+
+        @include respond(desk){
+            padding: 6.4rem 9.6rem;   
+        }
+
+        @include respond(tab-land){
+            padding: 6.4rem 8rem;  
+        }
+
+        @include respond(tab-port){
+            padding: 6rem 6.4rem;   
+        }
+
+        @include respond(phone){ 
+            padding: 5rem 4.8rem;  
+        }
+
+        @include respond(phone-narrow){ 
+            padding: 5rem 3.2rem;  
+        }
+    }
+    .container{
+        gap: 6.4rem;
+        width: 100%;
+    }
+
+    &-texts{
+        gap: 1.6rem;
+        max-width: 70rem;
+        
+        @include respond(tab-port){
+            max-width: none;
+        }
+    }
+
+    &-categorieswrapper{
+        gap: 3.2rem;
+        width: 100%;
+
+        h2{
+            width: 100%;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            padding-bottom: .8rem;
+            border-bottom: 1px solid currentColor;
+            border-bottom: var(--border-testimonial-2);
+        }
+
+        &-categories{
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: stretch;
+            align-content: stretch;
+            gap: 3.2rem;
+            cursor: pointer;
+            // @include respond(desk){ 
+            //     max-width: 10%;
+            // }
+            @include respond(tab-port){ 
+                grid-template-columns: 1fr;
+                width: 100%;
+            }
+
+
+            &-category{
+                display: inline-block;
+                // max-height: 14.4rem;
+                height: 15rem;
+                width: 100%;
+                border-radius: var(--border-radius-10);
+                overflow: hidden;
+                position: relative;
+
+                @include respond(tab-port){ 
+                    height: 15rem;
+                }
+
+                img{
+                    height: 100%;
+                    width: 100%;
+                    object-fit: cover;
+                    object-position: center;
+                }
+
+                .heading-5{
+                    position: absolute;
+                    bottom: 1.6rem;
+                    right: 1.6rem;
+                    font-weight: 600;
+                    padding: .4rem 1.6rem;
+                    background-color: #fff;
+                    border-radius: 10rem;
+                }
+            }
+        }
+
+        .btn{
+            margin-right: auto;
+        }
+
+    }
+     
+
+
+}
+
+/////////////////
+///  ترفندهای پرکاربرد
+/// //////////////////
+.videos-tricks{
+    &.section{
+        padding: 6.4rem 14rem;
+
+        @include respond(desk){
+            padding: 6.4rem 9.6rem;   
+        }
+
+        @include respond(tab-land){
+            padding: 6.4rem 8rem;  
+        }
+
+        @include respond(tab-port){
+            padding: 6rem 6.4rem;   
+        }
+
+        @include respond(phone){ 
+            padding: 5rem 4.8rem;  
+        }
+
+        @include respond(phone-narrow){ 
+            padding: 5rem 3.2rem;  
+        }
+    }
+    .container{
+        width: 100%;
+    }
+
+
+    &-trickswrapper{
+        width: 100%;
+        gap: 3.2rem;
+        
+        .text-right{
+            width: 100%;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            padding-bottom: .8rem;
+            border-bottom: 1px solid currentColor;
+            border-bottom: var(--border-testimonial-2);
+        }
+
+        &-tricks{
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: start;
+            align-content: stretch;
+            column-gap: 3.2rem;
+            row-gap: 6.4rem;
+            // @include respond(desk){ 
+            //     max-width: 10%;
+            // }
+            @include respond(tab-land){ 
+                grid-template-columns: 1fr 1fr;
+            }
+            @include respond(phone){ 
+                grid-template-columns: 1fr;
+            }
+
+            &-videocard{
+                justify-content: flex-start;
+                height: 100%; 
+                gap: 2.4rem;
+                width: 100%;
+                border-radius: var(--border-radius-10);
+                overflow: hidden;
+
+                &:hover{
+                    .videos-tricks-trickswrapper-tricks-videocard-texts-title{
+                        color: var(--color-primary);
+                        border-bottom: 2px solid currentColor;
+                    }
+                }
+                
+                @include respond(tab-land){ 
+                    &:first-child{
+                        grid-row: 1;
+                        grid-column: span 2;
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 3.2rem;
+                        flex-direction: row;
+                        align-items: center;
+                    }
+                }
+                @include respond(phone){
+                    &:first-child{
+                        grid-row: 1;
+                        grid-column: span 1;
+                        grid-template-columns: 1fr;
+                    }
+                }
+
+                .h_iframe-aparat_embed_frame {
+                    position: relative;
+                    width: 100%;
+                    border-radius: var(--border-radius-10);
+                    overflow: hidden;
+
+                    span{
+                        display: block;
+                        padding-top: 57%;
+                    }
+                    .ratio {
+                        display: block;
+                        width: 100%;
+                        height: auto;
+                    }
+
+                    iframe {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        outline: none;
+                        border: none;
+                        // z-index: 1000;
+                    }
+                
+                }
+
+
+                &-texts{
+                    width: 100%;
+                  
+                    &-details{
+                        direction: rtl;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-start;
+                        width: 80%;
+                        margin-bottom: 1.2rem;
+
+                        a, p{
+                            text-decoration: none;
+                            width: max-content;
+                        }
+
+                        // hr{
+                        //     height: 1px;
+                        //     background-color:  #495060; /* یا رنگ دلخواه */
+                        //     border: none; /* حذف border پیش‌فرض */
+                        //     margin: 0 10px; /* فاصله اطراف */
+                        //     width: 20%;
+                        // }
+
+                        .category{
+                            background-color: rgba(11, 61, 121, 0.102);
+                            padding: .3rem 1.6rem;
+                            border-radius: 3rem;
+                        }
+                        .video-date{
+                            margin-right: auto;
+                        }
+                    }
+
+                    &-title{
+                        transition: all 300ms ease;
+                        margin-bottom: .6rem;
+                        border-bottom: 2px solid transparent;
+                        width: max-content;
+                    }
+
+                    // &-paragraph{
+                    //     margin-top: -1.6rem;
+                    // }  
+
+                }
+               
+            }
+
+        }
+
+        
+    }
+}
+
+
+
+/////////////////
+///  تازه ترین ویدیوها
+/// //////////////////
+.videos-recentvids{
+
+    &.section{
+        padding: 6.4rem 14rem;
+
+        @include respond(desk){
+            padding: 6.4rem 9.6rem;   
+        }
+
+        @include respond(tab-land){
+            padding: 6.4rem 8rem;  
+        }
+
+        @include respond(tab-port){
+            padding: 6rem 6.4rem;   
+        }
+
+        @include respond(phone){ 
+            padding: 5rem 4.8rem;  
+        }
+
+        @include respond(phone-narrow){ 
+            padding: 5rem 3.2rem;  
+        }
+    }
+    .container{
+        width: 100%;
+    }
+
+    &-recentvidswrapper{
+        width: 100%;
+        gap: 3.2rem;
+        
+        .text-right{
+            width: 100%;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            padding-bottom: .8rem;
+            border-bottom: 1px solid currentColor;
+            border-bottom: var(--border-testimonial-2);
+        }
+
+        &-recentvids{
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: stretch;
+            align-content: stretch;
+            column-gap: 3.2rem;
+            row-gap: 6.4rem;
+            
+            @include respond(tab-land){ 
+                grid-template-columns: 1fr 1fr;
+            }
+            @include respond(phone){ 
+                grid-template-columns: 1fr;
+            }
+
+            &-videocard{
+                align-self: stretch;
+                justify-content: flex-start;
+                height: 100%; 
+                gap: 1.6rem;
+                width: 100%;
+                border-radius: var(--border-radius-10);
+                overflow: hidden;
+
+                &:hover{
+                    .videos-recentvids-recentvidswrapper-recentvids-videocard-texts-title{
+                        color: var(--color-primary);
+                        border-bottom: 2px solid currentColor;
+                    }
+                }
+
+                &:nth-child(1),
+                &:nth-child(8),
+                &:nth-child(15)
+                {
+                    height: 100%;
+                    grid-column: span 3;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 3.2rem;
+                    align-items: center;
+
+                    @include respond(tab-land){ 
+                        grid-column: span 2;
+                    
+                    }
+                    @include respond(phone){
+                        grid-column: span 1;
+                        grid-template-columns: 1fr;
+                    }
+                }
+            
+
+                .h_iframe-aparat_embed_frame {
+                    position: relative;
+                    width: 100%;
+                    border-radius: var(--border-radius-10);
+                    overflow: hidden;
+
+                    span{
+                        display: block;
+                        padding-top: 57%;
+                    }
+                    .ratio {
+                        display: block;
+                        width: 100%;
+                        height: auto;
+                    }
+
+                    iframe {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        outline: none;
+                        border: none;
+                        // z-index: 1000;
+                    }
+                
+                }
+
+                &-texts{
+                    max-width: 50rem;
+                  
+                    &-details{
+                        direction: rtl;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-start;
+                        width: 100%;
+                        margin-bottom: 1.2rem;
+
+                        a, p{
+                            text-decoration: none;
+                            width: max-content;
+                        }
+
+                        // hr{
+                        //     height: 1px;
+                        //     background-color:  #495060; /* یا رنگ دلخواه */
+                        //     border: none; /* حذف border پیش‌فرض */
+                        //     margin: 0 10px; /* فاصله اطراف */
+                        //     width: 20%;
+                        // }
+
+                        .category{
+                            background-color: rgba(11, 61, 121, 0.102);
+                            padding: .3rem 1.6rem;
+                            border-radius: 3rem;
+                        }
+                        .video-date{
+                            margin-right: auto;
+                        }
+                    }
+
+                    &-title{
+                        transition: all 300ms ease;
+                        margin-bottom: .6rem;
+                        border-bottom: 2px solid transparent;
+                        width: max-content;
+                    }
+
+                    // &-paragraph{
+                    //     margin-top: -1.6rem;
+                    // }  
+
+                }
+                
+                
+                &-cta{
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                    gap: 1.6rem;
+                    text-align: center;
+                    align-self: stretch;
+                    align-items: stretch;
+                    justify-content: space-between; // این وسط‌چینی عمودی رو میشکنه
+                    background-color: rgb(255 188 27);
+                    padding: 3.2rem;
+                    border-radius: var(--border-radius-10);
+
+                    .super-script{
+                        margin-top: auto;
+                    
+                        @include respond(phone){
+                            margin-top: 5rem;
+                        }
+                    }
+                    .btn{
+                        margin-top: auto;
+                        align-self: stretch;
+                        text-align: center;
+
+                        @include respond(phone){
+                            margin-top: 10rem;
+                        }
+                    }
+                }
+               
+            }
+
+        }
+
+        
+    }
+}
+
+
+
+////////////////////////////////////////////////////////////////
+/// صفحه ویدیوهای کولرها
+/// 
+.videos-ac-hero{
+    margin-top: 8rem;
+    
+    
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 150vh;  /* دو برابر ارتفاع ویوپورت */
+        background-image: radial-gradient(circle farthest-corner at 125% 100%, #fff 19%, #fff0 41%), 
+                            linear-gradient(38deg, #fff0 78%, #ffffffb0), 
+                            linear-gradient(45deg, #fff 10%, #fff0 22%), 
+                            linear-gradient(0deg, #fff, #fff0 91%), 
+                            radial-gradient(circle farthest-corner at 0 -50%, #fff0 15%, #1ec7ff66 38%, #fff0 65%), 
+                            repeating-linear-gradient(214deg, #fff0, #f100dd4d 25%, #fff0 71%), 
+                            repeating-linear-gradient(212deg, #fff0 51%, #6439e855 64%, #fff0 80%);
+        pointer-events: none; /* تا تداخلی با کلیک و ... نداشته باشه */
+        z-index: -1000; /* پشت محتوای اصلی */
+    }
+
+    &.section{
+        padding: 6.4rem 14rem;
+
+        @include respond(desk){
+            padding: 6.4rem 9.6rem;   
+        }
+
+        @include respond(tab-land){
+            padding: 6.4rem 8rem;  
+        }
+
+        @include respond(tab-port){
+            padding: 6rem 6.4rem;   
+        }
+
+        @include respond(phone){ 
+            padding: 5rem 4.8rem;  
+        }
+
+        @include respond(phone-narrow){ 
+            padding: 5rem 3.2rem;  
+        }
+    }
+    .container{
+        gap: 6.4rem;
+        width: 100%;
+    }
+
+    &-texts{
+        gap: 1.6rem;
+        max-width: 70rem;
+        
+        @include respond(tab-port){
+            max-width: none;
+        }
+    }
+
+    &-recentvidswrapper{
+        width: 100%;
+        gap: 3.2rem;
+        scroll-margin: 8rem;
+        
+        .text-right{
+            width: 100%;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            padding-bottom: .8rem;
+            border-bottom: 1px solid currentColor;
+            border-bottom: var(--border-testimonial-2);
+        }
+
+        &-recentvids{
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: start;
+            align-content: stretch;
+            column-gap: 3.2rem;
+            row-gap: 6.4rem;
+            
+            @include respond(tab-land){ 
+                grid-template-columns: 1fr 1fr;
+            }
+            @include respond(phone){ 
+                grid-template-columns: 1fr;
+            }
+
+            &-videocard{
+                justify-content: flex-start;
+                height: 100%; 
+                gap: 1.6rem;
+                width: 100%;
+                border-radius: var(--border-radius-10);
+                overflow: hidden;
+
+                &:hover{
+                    .videos-ac-hero-recentvidswrapper-recentvids-videocard-texts-title{
+                        color: var(--color-primary);
+                        border-bottom: 2px solid currentColor;
+                    }
+                }
+
+                &:nth-child(1),
+                &:nth-child(8),
+                &:nth-child(15)
+                {
+                    grid-column: span 3;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 3.2rem;
+                    align-items: center;
+
+                    @include respond(tab-land){ 
+                        grid-column: span 2;
+                    
+                    }
+                    @include respond(phone){
+                        grid-column: span 1;
+                        grid-template-columns: 1fr;
+                    }
+                }
+            
+
+                .h_iframe-aparat_embed_frame {
+                    position: relative;
+                    width: 100%;
+                    border-radius: var(--border-radius-10);
+                    overflow: hidden;
+
+                    span{
+                        display: block;
+                        padding-top: 57%;
+                    }
+                    .ratio {
+                        display: block;
+                        width: 100%;
+                        height: auto;
+                    }
+
+                    iframe {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        outline: none;
+                        border: none;
+                        // z-index: 1000;
+                    }
+                
+                }
+
+                &-texts{
+                    max-width: 50rem;
+                  
+                    &-details{
+                        direction: rtl;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-start;
+                        width: 100%;
+                        margin-bottom: 1.2rem;
+
+                        a, p{
+                            text-decoration: none;
+                            width: max-content;
+                        }
+
+                        // hr{
+                        //     height: 1px;
+                        //     background-color:  #495060; /* یا رنگ دلخواه */
+                        //     border: none; /* حذف border پیش‌فرض */
+                        //     margin: 0 10px; /* فاصله اطراف */
+                        //     width: 20%;
+                        // }
+
+                        .category{
+                            background-color: rgba(11, 61, 121, 0.102);
+                            padding: .3rem 1.6rem;
+                            border-radius: 3rem;
+                        }
+                        .video-date{
+                            margin-right: auto;
+                        }
+                    }
+
+                    &-title{
+                        transition: all 300ms ease;
+                        margin-bottom: .6rem;
+                        border-bottom: 2px solid transparent;
+                        width: max-content;
+                    }
+
+                    // &-paragraph{
+                    //     margin-top: -1.6rem;
+                    // }  
+
+                }
+                
+                
+                &-cta{
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                    gap: 1.6rem;
+                    text-align: center;
+                    align-self: stretch;
+                    align-items: stretch;
+                    justify-content: space-between; // این وسط‌چینی عمودی رو میشکنه
+                    background-color: rgb(255 188 27);
+                    padding: 3.2rem;
+                    border-radius: var(--border-radius-10);
+
+                    .super-script{
+                        margin-top: auto;
+                    
+                        @include respond(phone){
+                            margin-top: 10rem;
+                        }
+                    
+                    }
+                    .btn{
+                        margin-top: auto;
+                        align-self: stretch;
+                        text-align: center;
+                    }
+                }
+               
+            }
+
+        }
+
+
+        
+    }
+
+    
+
+    
+
+}
+
+
+////////////////////////////////////////////////////////////////
+/// صفحه ویدیوهای یخچال ها
+/// 
+.videos-refrigerator-hero{
+    margin-top: 8rem;
+    
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 150vh;  /* دو برابر ارتفاع ویوپورت */
+        background-image: radial-gradient(circle farthest-corner at 125% 100%, #fff 19%, #fff0 41%), 
+                            linear-gradient(38deg, #fff0 78%, #ffffffb0), 
+                            linear-gradient(45deg, #fff 10%, #fff0 22%), 
+                            linear-gradient(0deg, #fff, #fff0 91%), 
+                            radial-gradient(circle farthest-corner at 0 -50%, #fff0 15%, #1ec7ff66 38%, #fff0 65%), 
+                            repeating-linear-gradient(214deg, #fff0, #f100dd4d 25%, #fff0 71%), 
+                            repeating-linear-gradient(212deg, #fff0 51%, #6439e855 64%, #fff0 80%);
+        pointer-events: none; /* تا تداخلی با کلیک و ... نداشته باشه */
+        z-index: -1000; /* پشت محتوای اصلی */
+    }
+
+    &.section{
+        padding: 6.4rem 14rem;
+
+        @include respond(desk){
+            padding: 6.4rem 9.6rem;   
+        }
+
+        @include respond(tab-land){
+            padding: 6.4rem 8rem;  
+        }
+
+        @include respond(tab-port){
+            padding: 6rem 6.4rem;   
+        }
+
+        @include respond(phone){ 
+            padding: 5rem 4.8rem;  
+        }
+
+        @include respond(phone-narrow){ 
+            padding: 5rem 3.2rem;  
+        }
+    }
+    .container{
+        gap: 6.4rem;
+        width: 100%;
+    }
+
+    &-texts{
+        gap: 1.6rem;
+        max-width: 70rem;
+        
+        @include respond(tab-port){
+            max-width: none;
+        }
+    }
+
+    &-recentvidswrapper{
+        width: 100%;
+        gap: 3.2rem;
+        scroll-margin: 8rem;
+        
+        .text-right{
+            width: 100%;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            padding-bottom: .8rem;
+            border-bottom: 1px solid currentColor;
+            border-bottom: var(--border-testimonial-2);
+        }
+
+        &-recentvids{
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: start;
+            align-content: stretch;
+            column-gap: 3.2rem;
+            row-gap: 6.4rem;
+            
+            @include respond(tab-land){ 
+                grid-template-columns: 1fr 1fr;
+            }
+            @include respond(phone){ 
+                grid-template-columns: 1fr;
+            }
+
+            &-videocard{
+                justify-content: flex-start;
+                height: 100%; 
+                gap: 1.6rem;
+                width: 100%;
+                border-radius: var(--border-radius-10);
+                overflow: hidden;
+
+                &:hover{
+                    .videos-refrigerator-hero-recentvidswrapper-recentvids-videocard-texts-title{
+                        color: var(--color-primary);
+                        border-bottom: 2px solid currentColor;
+                    }
+                }
+
+                &:nth-child(1),
+                &:nth-child(8),
+                &:nth-child(15)
+                {
+                    grid-column: span 3;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 3.2rem;
+                    align-items: center;
+
+                    @include respond(tab-land){ 
+                        grid-column: span 2;
+                    
+                    }
+                    @include respond(phone){
+                        grid-column: span 1;
+                        grid-template-columns: 1fr;
+                    }
+                }
+            
+
+                .h_iframe-aparat_embed_frame {
+                    position: relative;
+                    width: 100%;
+                    border-radius: var(--border-radius-10);
+                    overflow: hidden;
+
+                    span{
+                        display: block;
+                        padding-top: 57%;
+                    }
+                    .ratio {
+                        display: block;
+                        width: 100%;
+                        height: auto;
+                    }
+
+                    iframe {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        outline: none;
+                        border: none;
+                        // z-index: 1000;
+                    }
+                
+                }
+
+                &-texts{
+                    max-width: 50rem;
+                  
+                    &-details{
+                        direction: rtl;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-start;
+                        width: 100%;
+                        margin-bottom: 1.2rem;
+
+                        a, p{
+                            text-decoration: none;
+                            width: max-content;
+                        }
+
+                        // hr{
+                        //     height: 1px;
+                        //     background-color:  #495060; /* یا رنگ دلخواه */
+                        //     border: none; /* حذف border پیش‌فرض */
+                        //     margin: 0 10px; /* فاصله اطراف */
+                        //     width: 20%;
+                        // }
+
+                        .category{
+                            background-color: rgba(11, 61, 121, 0.102);
+                            padding: .3rem 1.6rem;
+                            border-radius: 3rem;
+                        }
+                        .video-date{
+                            margin-right: auto;
+                        }
+                    }
+
+                    &-title{
+                        transition: all 300ms ease;
+                        margin-bottom: .6rem;
+                        border-bottom: 2px solid transparent;
+                        width: max-content;
+                    }
+
+                    // &-paragraph{
+                    //     margin-top: -1.6rem;
+                    // }  
+
+                }
+                
+                
+                &-cta{
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                    gap: 1.6rem;
+                    text-align: center;
+                    align-self: stretch;
+                    align-items: stretch;
+                    justify-content: space-between; // این وسط‌چینی عمودی رو میشکنه
+                    background-color: rgb(255 188 27);
+                    padding: 3.2rem;
+                    border-radius: var(--border-radius-10);
+
+                    .super-script{
+                        margin-top: auto;
+                    
+                        @include respond(phone){
+                            margin-top: 5rem;
+                        }
+                    }
+                    .btn{
+                        margin-top: auto;
+                        align-self: stretch;
+                        text-align: center;
+
+                        @include respond(phone){
+                            margin-top: 10rem;
+                        }
+                    }
+                }
+               
+            }
+
+        }
+
+
+        
+    }
+
+    
+
+    
+
+}
+
+
+////////////////////////////////////////////////////////////////
+/// صفحه ویدیوهای ماشین های لباسشویی
+/// 
+.videos-washing-hero{
+    margin-top: 8rem;
+    
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 150vh;  /* دو برابر ارتفاع ویوپورت */
+        background-image: radial-gradient(circle farthest-corner at 125% 100%, #fff 19%, #fff0 41%), 
+                            linear-gradient(38deg, #fff0 78%, #ffffffb0), 
+                            linear-gradient(45deg, #fff 10%, #fff0 22%), 
+                            linear-gradient(0deg, #fff, #fff0 91%), 
+                            radial-gradient(circle farthest-corner at 0 -50%, #fff0 15%, #1ec7ff66 38%, #fff0 65%), 
+                            repeating-linear-gradient(214deg, #fff0, #f100dd4d 25%, #fff0 71%), 
+                            repeating-linear-gradient(212deg, #fff0 51%, #6439e855 64%, #fff0 80%);
+        pointer-events: none; /* تا تداخلی با کلیک و ... نداشته باشه */
+        z-index: -1000; /* پشت محتوای اصلی */
+    }
+
+    &.section{
+        padding: 6.4rem 14rem;
+
+        @include respond(desk){
+            padding: 6.4rem 9.6rem;   
+        }
+
+        @include respond(tab-land){
+            padding: 6.4rem 8rem;  
+        }
+
+        @include respond(tab-port){
+            padding: 6rem 6.4rem;   
+        }
+
+        @include respond(phone){ 
+            padding: 5rem 4.8rem;  
+        }
+
+        @include respond(phone-narrow){ 
+            padding: 5rem 3.2rem;  
+        }
+    }
+    .container{
+        gap: 6.4rem;
+        width: 100%;
+    }
+
+    &-texts{
+        gap: 1.6rem;
+        max-width: 70rem;
+        
+        @include respond(tab-port){
+            max-width: none;
+        }
+    }
+
+    &-recentvidswrapper{
+        width: 100%;
+        gap: 3.2rem;
+        scroll-margin: 8rem;
+        
+        .text-right{
+            width: 100%;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            padding-bottom: .8rem;
+            border-bottom: 1px solid currentColor;
+            border-bottom: var(--border-testimonial-2);
+        }
+
+        &-recentvids{
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: start;
+            align-content: stretch;
+            column-gap: 3.2rem;
+            row-gap: 6.4rem;
+            
+            @include respond(tab-land){ 
+                grid-template-columns: 1fr 1fr;
+            }
+            @include respond(phone){ 
+                grid-template-columns: 1fr;
+            }
+
+            &-videocard{
+                justify-content: flex-start;
+                height: 100%; 
+                gap: 1.6rem;
+                width: 100%;
+                border-radius: var(--border-radius-10);
+                overflow: hidden;
+
+                &:hover{
+                    .videos-washing-hero-recentvidswrapper-recentvids-videocard-texts-title{
+                        color: var(--color-primary);
+                        border-bottom: 2px solid currentColor;
+                    }
+                }
+
+                &:nth-child(1),
+                &:nth-child(8),
+                &:nth-child(15)
+                {
+                    height: 100%;
+                    grid-column: span 3;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 3.2rem;
+                    align-items: center;
+
+                    @include respond(tab-land){ 
+                        grid-column: span 2;
+                    
+                    }
+                    @include respond(phone){
+                        grid-column: span 1;
+                        grid-template-columns: 1fr;
+                    }
+                }
+            
+
+                .h_iframe-aparat_embed_frame {
+                    position: relative;
+                    width: 100%;
+                    border-radius: var(--border-radius-10);
+                    overflow: hidden;
+
+                    span{
+                        display: block;
+                        padding-top: 57%;
+                    }
+                    .ratio {
+                        display: block;
+                        width: 100%;
+                        height: auto;
+                    }
+
+                    iframe {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        outline: none;
+                        border: none;
+                        // z-index: 1000;
+                    }
+                
+                }
+
+                &-texts{
+                    max-width: 50rem;
+                  
+                    &-details{
+                        direction: rtl;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-start;
+                        width: 100%;
+                        margin-bottom: 1.2rem;
+
+                        a, p{
+                            text-decoration: none;
+                            width: max-content;
+                        }
+
+                        // hr{
+                        //     height: 1px;
+                        //     background-color:  #495060; /* یا رنگ دلخواه */
+                        //     border: none; /* حذف border پیش‌فرض */
+                        //     margin: 0 10px; /* فاصله اطراف */
+                        //     width: 20%;
+                        // }
+
+                        .category{
+                            background-color: rgba(11, 61, 121, 0.102);
+                            padding: .3rem 1.6rem;
+                            border-radius: 3rem;
+                        }
+                        .video-date{
+                            margin-right: auto;
+                        }
+                    }
+
+                    &-title{
+                        transition: all 300ms ease;
+                        margin-bottom: .6rem;
+                        border-bottom: 2px solid transparent;
+                        width: max-content;
+                    }
+
+                    // &-paragraph{
+                    //     margin-top: -1.6rem;
+                    // }  
+
+                }
+                
+                
+                &-cta{
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                    gap: 1.6rem;
+                    text-align: center;
+                    align-self: stretch;
+                    align-items: stretch;
+                    justify-content: space-between; // این وسط‌چینی عمودی رو میشکنه
+                    background-color: rgb(255 188 27);
+                    padding: 3.2rem;
+                    border-radius: var(--border-radius-10);
+
+                    .super-script{
+                        margin-top: auto;
+                    
+                        @include respond(phone){
+                            margin-top: 5rem;
+                        }
+                    }
+                    .btn{
+                        margin-top: auto;
+                        align-self: stretch;
+                        text-align: center;
+
+                        @include respond(phone){
+                            margin-top: 10rem;
+                        }
+                    }
+                }
+               
+            }
+
+        }
+
+        
+    }
+
+}
+
+/////////////////
+#all-recent-videos{
+    scroll-margin-top: 8.6rem;
+}
+
+#ac-recent-videos,
+#refrigerator-recent-videos,
+#washing-recent-videos{
+    scroll-margin-top: 15rem;
+}

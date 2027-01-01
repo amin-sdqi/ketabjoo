@@ -1,0 +1,78 @@
+:root{
+    --color-primary: #1266ba; //  رنگ cta  رنگ متنش در هاور و
+    --color-primary-shade: #4387d0;
+
+
+    --color-text: #3d382e;
+    --color-text-muted: #77705f;
+    --color-dark-grey: #3d382e;
+    --color-border-subtle: #e5e1d2;
+    --color-border-extra-subtle: #f5f3eb;
+
+    --color-icon: #aba492;
+    
+    
+    --color-beige-three: #d1cbb7;
+
+
+    --color-bg: #e3deca;
+
+
+    // borders
+    --border-1: 1px solid #f2f4f5;
+
+    --border-radius-5: 0.5rem;
+    --border-radius-8: .8rem;
+
+    // margins
+    --margin-bottom-low8: .8rem ;
+    --margin-bottom-medium16: 1.6rem ;
+    --margin-bottom-high24: 2.4rem;
+    --margin-bottom-higher32: 3.2rem;
+
+
+
+    /// box shadow
+    --box-shadow-1: 0 1px 2px 0 rgba(0, 0, 0, .05); 
+
+}
+
+////////////////
+// media queries//
+////////////////
+// $phone: 480px;
+// $tab-port: 768px;
+// $tab-land: 992px;
+// $big-desk: 1200px;
+
+
+
+    // &-img1{
+    //     //color: #6B26B9;
+    //     background-color: #F4EFFB;
+    //     border: 1px solid #DFC7F9;
+    // }
+
+    // &-img2{
+    //     //color: #BE328E;
+    //     background-color: #FFF4FB;
+    //     border: 1px solid #FFD1EF;
+    // }
+
+    // &-img3{
+            //جدید برای کتاب #32b2ff
+    //     //color: #1472FF;
+    //     background-color: #EFF6FF;
+    //     border: 1px solid #BFDBFE;
+    // }
+    // &-img4 {
+    //     // color: #2F855A;
+    //     background-color: #E6FFFA;
+    //     border: 1px solid #C6F6D5;
+    // }
+
+    // &-img5 {
+    //     // color: #DD6B20;
+    //     background-color: #FFFAF0;
+    //     border: 1px solid #FBD38D;
+    // }

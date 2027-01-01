@@ -1,0 +1,487 @@
+///////////
+/// hero
+/// /////////
+.about-us-hero{
+    min-height: calc(100vh - 8rem);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    background-image: url(https://ik.imagekit.io/mobinservice/assets/img/about-us/hero-img-high.webp);
+    background-size: cover;
+    // background-position: 30% 40%; /* افقی 30% و عمودی 40% */
+    background-position: right top;
+    background-repeat: no-repeat;
+    
+    @include respond(desk){ 
+        background-image: 
+         url(https://ik.imagekit.io/mobinservice/assets/img/about-us/hero-img-med-1.webp);
+    }
+
+    // @include respond(phone){ 
+    //     background-image: 
+    //      url(https://ik.imagekit.io/mobinservice/assets/img/about-us/hero-img-low.webp);
+    // }
+
+    .vertical-central-flex{
+        justify-content: center;
+        gap: 1.6rem;
+    }
+    .container{
+        padding-bottom: 10rem;
+        .heading-1{
+            color: #fff;
+        }
+        .paragraph{
+            max-width: 70rem;
+            color: #fff;
+        }
+    }
+}
+
+//////////////////////
+/// about-us- story
+/// 
+.about-us-story{
+
+    &-grid{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        justify-content: center;
+        gap: 4.8rem;
+
+        @include respond(tab-port){ 
+            grid-template-columns: 1fr;
+        }
+
+        &-imgwrapper{
+            width: 100%;
+            overflow: hidden;
+            border-radius: var(--border-radius-10);
+
+            &-1{
+                @include respond(tab-port){ 
+                    grid-row: 2;
+                }
+            }
+
+            &-3{
+                @include respond(tab-port){ 
+                    grid-row: 6;
+                }
+            }
+
+            &-img{
+                width: 100%;
+                border-radius: var(--border-radius-10);
+                transition: all 800ms ease;
+
+                &:hover{
+                    transform: scale(1.03);
+                }
+            }
+        }
+
+        &-texts{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 1.6rem;
+        }
+    }
+}
+
+
+//////////////////////
+/// about-us- story
+/// 
+.about-us-gallery{
+    max-width: 153rem;
+    padding: 9.6rem 0;
+    margin: 0 auto;
+    position: relative;
+
+    @include respond(desk){
+    padding: 8rem 0;   
+    }
+
+    @include respond(tab-land){
+    padding: 6.4rem 0;  
+    }
+
+    @include respond(tab-port){
+    padding: 6rem 0;   
+    }
+
+    @include respond(phone){ 
+    padding: 5rem 0;  
+    }
+
+    @include respond(phone-narrow){ 
+    padding: 5rem 0;  
+    }
+
+    &::before{
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 15%;
+        right: 15%;
+        border-top: var(--border-testimonial-1);
+        border-bottom: var(--border-testimonial-1);
+    }
+
+    &-camera{
+        width: 100%;
+        overflow-x: scroll;
+        scrollbar-width: none; 
+        &::-webkit-scrollbar {
+            display: none;/* برای کروم، سافاری */
+        }
+
+        &-imgswrapper{
+            /* نکته 1: ردیف محتوا به‌اندازه محتوا بشه */
+            display: inline-flex;            /* یا: display:flex; width:max-content; */
+            align-items: center;
+            gap: 1.6rem;
+            /* flex: 1 0;  این خط رو حذف کن چون این المنت flex-item نیست */
+
+
+            animation: about-us-gallery-slider 120s linear infinite;
+
+
+            &-img{
+                object-fit: cover;
+                border-radius: var(--border-radius-10);
+                border: var(--border-testimonial-2);
+                 /* نکته 2: اجازه‌ی shrink نده */
+                flex: 0 0 auto;        /* = flex-grow:0; flex-shrink:0; flex-basis:auto */
+                max-width: none;       /* اگه globally img { max-width:100% } داری، خنثی کن */
+
+                &:nth-child(1),
+                &:nth-child(9),
+                &:nth-child(17),
+                &:nth-child(25)
+                {
+                    height: 32rem;
+                    width: 32rem;
+                }
+
+                &:nth-child(2),
+                &:nth-child(8),
+                &:nth-child(10),
+                &:nth-child(16),
+                &:nth-child(18),
+                &:nth-child(24),
+                &:nth-child(26)
+                {
+                    height: 20rem;
+                    width: 32rem;
+                    transform: translateY(-3rem);
+                }
+
+                &:nth-child(3),
+                &:nth-child(7),
+                &:nth-child(11),
+                &:nth-child(15),
+                &:nth-child(19),
+                &:nth-child(23),
+                &:nth-child(27)
+                {
+                    height: 20rem;
+                    width: 32rem;
+                    // transform: translateY(-3rem);
+                }
+
+                &:nth-child(4),
+                &:nth-child(6),
+                &:nth-child(12),
+                &:nth-child(14),
+                &:nth-child(20),
+                &:nth-child(22),
+                &:nth-child(28),
+                &:nth-child(30)
+                {
+                    height: 20rem;
+                    width: 32rem;
+                    transform: translateY(3rem);
+                }
+
+                &:nth-child(5),
+                &:nth-child(13),
+                &:nth-child(21),
+                &:nth-child(29)
+                {
+                    height: 25rem;
+                    width: 25rem;
+                    transform: translateY(3.5rem);
+                }
+
+            }
+            
+        }
+    }
+
+}
+
+///////////
+/// our team
+/// /////////
+.about-us-team{
+    scroll-margin: 3.2rem;
+
+    .container{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 3.2rem;
+        row-gap: 3.2rem;
+        align-items: center;
+        justify-content: center;
+        justify-items: center;
+        width: 100%;
+        
+        @include respond(phone){ 
+            grid-template-columns: 1fr 1fr;
+        }
+        @include respond(phone-narrow){ 
+            grid-template-columns: 1fr;
+        }
+        
+    }
+
+    &-top{
+        grid-column: 1/-1;
+        grid-row: 1;
+        max-width: 70rem;
+        gap: 1.6rem;
+    }
+    
+    #about-us-moein{
+        grid-column: 1/-1;
+        grid-row: 2;
+        max-width: 80%;
+        display: flex;
+        gap: 3.2rem;
+        align-items: center;
+
+        @include respond(tab-port){
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: .8rem;
+            max-width: 60%;
+        }
+        @include respond(phone-narrow){
+            max-width: 100%;
+        }
+
+        .about-us-team-card-imgwrapper{
+            max-width: 60%;
+
+            @include respond(tab-port){
+                max-width: 100%;
+            }
+        }
+        .about-us-team-card-info{
+            gap: .8rem;
+        }
+    }
+    
+    &-card{
+        background-color: var(--color-bg-2);
+        padding: 1.6rem;
+        width: 100%;
+        overflow: hidden;
+        border-radius: var(--border-radius-10);
+        border: var(--border-testimonial-2);
+        gap: .8rem;
+
+        &:hover{
+            box-shadow: 0px 8px 17px -13px rgba(0, 0, 0, 0.41);
+        }
+
+        @include respond(phone){
+            box-shadow: 0px 8px 17px -13px rgba(0, 0, 0, 0.41);
+        }
+
+        &-imgwrapper{
+            width: 100%;
+            height: 100%;
+            border-radius: var(--border-radius-10);
+            overflow: hidden;
+
+            img{
+                width: 100%;
+                border-radius: var(--border-radius-10);
+            }
+        }
+    }
+
+}
+
+///////////
+/// goals
+/// /////////
+.about-us-goals{
+    background-color: rgb(255 227 245);
+    scroll-margin: 3.2rem;
+
+    .services-services-grid-service img{
+        background-color: #FFF4FB;
+        border: 1px solid  #BE328E;
+    }
+
+}
+
+
+///////////
+/// our Licenses
+/// /////////
+.about-us-Licenses{
+    // background-color: #F6BAF4;
+     position: relative;
+     overflow: hidden;
+    scroll-margin: 3.2rem;
+
+    &-back-gradient{
+        position: absolute;
+        height: 70%;
+        width: 70%;
+        border-radius: 50%;
+        z-index: -10;
+        filter: blur(80px);
+        opacity: .5;
+
+        &-1{
+            background-color: rgb(173 109 244 );
+            bottom: 0;
+            right: 50%;
+            // transform: translateX(50%);
+
+        }
+        // &-2{
+        //     background-color: rgb(255 95 228 );
+        //     top: 50%;
+        //     left: 10%;
+        // }
+    }
+    .container{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 3.2rem;
+        row-gap: 6.4rem;
+        align-items: center;
+        justify-content: center;
+        justify-items: center;
+        width: 100%;
+        
+        @include respond(phone){ 
+            grid-template-columns:1fr;
+        }
+        
+    }
+
+    &-top{
+        grid-column: 1/-1;
+        grid-row: 1;
+        max-width: 70rem;
+        gap: 1.6rem;
+    }
+    
+
+    &-imgwrapper{
+        width: 100%;
+        height: 100%;
+        border-radius: var(--border-radius-10);
+        overflow: hidden;
+        cursor: pointer;
+
+        &:hover{
+            box-shadow: 0px 8px 17px -13px rgba(0, 0, 0, 0.41);
+        }
+
+        @include respond(phone){
+            box-shadow: 0px 8px 17px -13px rgba(0, 0, 0, 0.41);
+        }
+
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius-10);
+        }
+    }
+
+    /// مودال/////////////////
+
+    &-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        overflow: auto;
+        background-color: #852fe7c1; // اورلی خودت
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+
+        &-content {
+        display: block;
+        max-width: 80%;
+        max-height: 80%;
+        border-radius: var(--border-radius-10);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        transition: transform 0.2s ease;
+        }
+
+        &-close {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            color: #fff;
+            font-size: 3.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 3.2rem;
+            transition: color 0.3s;
+
+            @include respond(phone){
+                top:5rem;
+            }
+
+            &:hover {
+                color: #000;
+            }
+        }
+
+        &-prev,
+        &-next {
+            position: absolute;
+            bottom: 50%;
+            transform: translateY(50%);
+            color: #fff;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 1.6rem 3.2rem;
+            transition: color 0.3s;
+
+            @include respond(phone){
+                bottom:20%;
+            }
+
+            &:hover {
+                color: #000;
+            }
+        }
+
+        &-prev { left: 2rem; }
+        &-next { right: 2rem; }
+    }
+
+
+  
+}

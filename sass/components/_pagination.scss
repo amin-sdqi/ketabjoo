@@ -1,0 +1,33 @@
+
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.6rem 0;
+
+  button {
+    padding: 0.6rem 1.2rem;
+    font-size: 1.3rem;
+    background-color: #fff;
+    border: var(--border-testimonial-2);
+    border-radius: var(--border-radius-10);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &.active {
+      background-color: #FFD1EF;
+      font-weight: bold;
+    }
+
+    &:hover:not(.active) {
+      background-color: #FFF4FB;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}
